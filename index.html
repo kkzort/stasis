@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#08080A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <title>STASIS</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-root">
+    <!-- Cinematic Boot Intro Splash -->
+    <div id="intro-splash" aria-label="STASIS Açılış">
+      <svg class="intro-emblem" width="68" height="68" viewBox="0 0 64 64" fill="none">
+        <polygon points="32,4 60,32 32,60 4,32" stroke="#E5B84B" stroke-width="1.4" />
+        <polygon points="32,14 50,32 32,50 14,32" stroke="rgba(245,244,240,0.45)" stroke-width="1" />
+        <polygon points="32,24 40,32 32,40 24,32" fill="#E5B84B" opacity="0.9" />
+      </svg>
+      <div class="intro-title">STASIS</div>
+      <div class="intro-rule"></div>
+      <div class="intro-sub">ZAMAN SENİN ELİNDE</div>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Subtle optical vignette, speed lines & flash -->
+    <div id="stasis-overlay" aria-hidden="true"></div>
+    <div id="speed-lines" aria-hidden="true"></div>
+    <div id="flash-overlay" aria-hidden="true"></div>
+
+    <!-- Minimalist Sector Title -->
+    <div id="sector-banner" class="hidden" aria-live="polite">
+      <span id="sector-num" class="sector-num">I</span>
+      <span id="sector-name" class="sector-name">MONOLİT</span>
+      <span id="sector-lore" class="sector-lore"></span>
+    </div>
+
+    <!-- Ultra-Clean HUD: only score + top-right pause -->
+    <header id="hud" class="hidden" aria-label="Oyun Göstergeleri">
+      <div class="energy-hairline-track">
+        <div id="hud-energy-fill" class="energy-hairline-fill"></div>
+      </div>
+
+      <div id="boss-hud" class="boss-hud hidden">
+        <div id="boss-pips" class="boss-pips"></div>
+      </div>
+
+      <div class="hud-bar">
+        <div id="hud-score" class="hud-score">0</div>
+        <button id="btn-pause" class="ghost-icon" type="button" aria-label="Duraklat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="9" y1="5" x2="9" y2="19"></line>
+            <line x1="15" y1="5" x2="15" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="feedback-layer" class="hidden" aria-live="polite"></div>
+      <div id="hud-hint" class="hidden"></div>
+    </header>
+
+    <!-- Pure Editorial Title Overlay (touch/hold anywhere to seamlessly launch) -->
+    <section id="screen-start" class="title-screen" aria-label="STASIS">
+      <div class="title-top">
+        <div id="start-best-row" class="title-best hidden">
+          EN İYİ <span id="start-best-val">0</span>
+        </div>
+        <div class="title-top-actions">
+          <button id="btn-open-hangar" class="title-pill-btn" type="button"><span data-i18n="market">MARKET</span> · <span id="start-credits">0</span></button>
+          <button id="btn-open-settings" class="title-icon-btn" type="button" aria-label="Ayarlar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        </div>
+      </div>
+
+      <div class="title-center">
+        <h1 class="wordmark">STASIS</h1>
+        <div class="wordmark-rule"></div>
+        <p class="tagline" data-i18n="tagline">Basılı tut zaman aksın. Bırak, dursun.</p>
+      </div>
+
+      <div class="title-bottom">
+        <button id="btn-start" class="launch-prompt" type="button">
+          <span class="launch-text" data-i18n="tap_start">BAŞLAMAK İÇİN DOKUN</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Time Rewind Rescue Sheet -->
+    <section id="screen-rewind" class="sheet-backdrop hidden" aria-label="Zamanı Geri Sar">
+      <div class="minimal-sheet">
+        <div class="new-record-tag" data-i18n="rewind_title">ZAMAN KIRILMASI</div>
+        <p class="tagline" style="margin-bottom:22px" data-i18n="rewind_desc">Son 1.5 saniyeyi geriye sarıp tekrar dene.</p>
+        <button id="btn-rewind-now" class="action-pill" type="button" data-i18n="rewind_cta">↺ ZAMANI GERİ SAR</button>
+        <button id="btn-rewind-skip" class="subtle-link" type="button" data-i18n="skip">Geç</button>
+      </div>
+    </section>
+
+    <!-- Hangar, Upgrades & Records Sheet -->
+    <section id="screen-hangar" class="sheet-backdrop hidden" aria-label="Atölye">
+      <div class="minimal-sheet">
+        <div class="mode-switch" style="margin-top:0;margin-bottom:14px;gap:16px">
+          <button id="tab-atelier" class="mode-opt active" type="button" data-i18n="chars_tab">KARAKTERLER</button>
+          <button id="tab-upgrades" class="mode-opt" type="button" data-i18n="upgrades">GELİŞTİRME</button>
+          <button id="tab-records" class="mode-opt" type="button" data-i18n="records">KAYITLAR</button>
+        </div>
+        <div class="hangar-credits" style="margin-top:0"><span data-i18n="crystals_lbl">VERİ KRİSTALİ</span>: <span id="hangar-credits-val">0</span></div>
+
+        <div id="panel-atelier" style="width:100%">
+          <div class="hangar-section">
+            <div class="hangar-lbl" data-i18n="ship_lbl">KARAKTER SEÇİMİ</div>
+            <div id="hangar-ships" class="hangar-grid"></div>
+          </div>
+          <div class="hangar-section">
+            <div class="hangar-lbl" data-i18n="theme_lbl">ATMOSFER TEMASI</div>
+            <div id="hangar-themes" class="hangar-grid"></div>
+          </div>
+        </div>
+
+        <div id="panel-upgrades" class="hangar-grid hidden" style="width:100%;margin-bottom:18px;max-height:270px;overflow-y:auto"></div>
+        <div id="panel-records" class="hangar-grid hidden" style="width:100%;margin-bottom:18px;max-height:270px;overflow-y:auto;text-align:left"></div>
+
+        <button id="btn-close-hangar" class="action-pill" type="button">KAPAT</button>
+      </div>
+    </section>
+
+    <!-- Pause & Settings Sheet -->
+    <section id="screen-pause" class="sheet-backdrop hidden" aria-label="Duraklatıldı">
+      <div class="minimal-sheet">
+        <h2 id="pause-title" class="sheet-title">DURAKLATILDI</h2>
+
+        <div class="sheet-controls">
+          <div class="control-row">
+            <div class="control-head">
+              <span data-i18n="lang_lbl">Dil</span>
+              <div id="lang-switch" style="display:flex;gap:10px">
+                <button class="mode-opt active" data-lang="tr" type="button">TR</button>
+                <button class="mode-opt" data-lang="en" type="button">EN</button>
+                <button class="mode-opt" data-lang="de" type="button">DE</button>
+                <button class="mode-opt" data-lang="es" type="button">ES</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-head">
+              <span data-i18n="sens_lbl">Hassasiyet</span>
+              <span id="set-sens-val" class="val-gold">1.0×</span>
+            </div>
+            <input id="set-sens" type="range" min="0.6" max="1.6" step="0.1" value="1.0" class="thin-slider" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-head">
+              <span data-i18n="sound_lbl">Ses</span>
+              <button id="btn-sound" class="subtle-link" style="margin:0;color:var(--gold)" type="button">Açık</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-head">
+              <span data-i18n="haptics_lbl">Titreşim</span>
+              <button id="btn-haptics" class="subtle-link" style="margin:0;color:var(--gold)" type="button">Açık</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-head">
+              <span data-i18n="shake_lbl">Sarsıntı</span>
+              <button id="btn-shake" class="subtle-link" style="margin:0;color:var(--gold)" type="button">Açık</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-head"><span data-i18n="qual_lbl">Grafik</span></div>
+            <div class="pill-toggle">
+              <button id="btn-qual-high" class="pill-opt active" type="button" data-i18n="q_high">Yüksek</button>
+              <button id="btn-qual-perf" class="pill-opt" type="button" data-i18n="q_perf">Performans</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-resume" class="action-pill" type="button">
+          <span id="btn-resume-label">DEVAM ET</span>
+        </button>
+        <div id="pause-links" class="sheet-links">
+          <button id="btn-pause-restart" class="subtle-link" type="button" data-i18n="restart">Yeniden Başla</button>
+          <button id="btn-pause-menu" class="subtle-link" type="button" data-i18n="main_menu">Ana Menü</button>
+        </div>
+        <button id="btn-reset-data" class="subtle-link hidden" style="margin-top:12px;opacity:0.5" type="button" data-i18n="reset_data">Verileri Sıfırla</button>
+      </div>
+    </section>
+
+    <!-- Minimalist Game Over Sheet -->
+    <section id="screen-gameover" class="sheet-backdrop hidden" aria-label="Oyun Bitti">
+      <div class="minimal-sheet">
+        <div id="go-new-best" class="new-record-tag hidden" data-i18n="new_record">YENİ REKOR (+5 ◆)</div>
+        <div id="go-score" class="go-big-score">0</div>
+        <div id="go-earned" class="new-record-tag hidden" style="margin-top:6px">+0 ◆</div>
+
+        <div class="go-divider"></div>
+
+        <div class="go-stats">
+          <div class="go-stat">
+            <span class="go-stat-val" id="go-best">0</span>
+            <span class="go-stat-lbl" data-i18n="best">En İyi</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-stat-val gold" id="go-nearmiss">0</span>
+            <span class="go-stat-lbl">Near-Miss</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-stat-val" id="go-combo">×1</span>
+            <span class="go-stat-lbl" data-i18n="combo">Kombo</span>
+          </div>
+        </div>
+
+        <button id="btn-restart" class="action-pill" type="button" data-i18n="retry">TEKRAR DENE</button>
+        <div class="sheet-links">
+          <button id="btn-share-card" class="subtle-link" style="color:var(--gold)" type="button" data-i18n="share_card">Skor Kartı</button>
+          <button id="btn-go-menu" class="subtle-link" type="button" data-i18n="main_menu">Ana Menü</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
