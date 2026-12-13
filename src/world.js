@@ -142,13 +142,13 @@ function createWetFloorShaderMaterial() {
 
         // Crisp architectural expansion joints & subtle 3-lane hairlines
         float slabZ = abs(fract(zScrolled / 12.0) - 0.5);
-        float seamLine = smoothstep(0.485, 0.498, slabZ) * (0.22 + uBeat * 0.14);
+        float seamLine = smoothstep(0.485, 0.498, slabZ) * 0.14;
 
-        float lane1 = exp(-abs(abs(x) - 1.55) * 42.0) * 0.24;
-        float edgeRail = exp(-abs(abs(x) - 4.72) * 28.0) * (0.75 + uBeat * 0.3);
+        float lane1 = exp(-abs(abs(x) - 1.55) * 42.0) * 0.16;
+        float edgeRail = exp(-abs(abs(x) - 4.72) * 28.0) * 0.42;
 
         // Subtle horizon specular reflection down the wet center lane
-        float centerGlint = exp(-x * x * 0.22) * (0.08 + wetSheen * 1.4) * smoothstep(2.0, -75.0, z);
+        float centerGlint = exp(-x * x * 0.22) * (0.04 + wetSheen * 0.7) * smoothstep(2.0, -75.0, z);
 
         vec3 col = uAccent * (seamLine + lane1 + edgeRail + centerGlint);
 
@@ -199,11 +199,11 @@ export class World {
     this.scene.background = new THREE.Color(COLORS.bg);
     this.scene.fog = new THREE.FogExp2(COLORS.fog, SECTORS[0].fogDensity);
 
-    const hemi = new THREE.HemisphereLight(0x526585, 0x09090d, 1.1);
+    const hemi = new THREE.HemisphereLight(0x526585, 0x09090d, 0.65);
     this.scene.add(hemi);
 
     // Real Shadow-Casting Key Light
-    this.keyLight = new THREE.DirectionalLight(0xfff1d6, 2.0);
+    this.keyLight = new THREE.DirectionalLight(0xfff1d6, 1.25);
     this.keyLight.position.set(12, 26, 10);
     this.keyLight.castShadow = true;
     this.keyLight.shadow.mapSize.width = 1024;
@@ -217,11 +217,11 @@ export class World {
     this.keyLight.shadow.bias = -0.0008;
     this.scene.add(this.keyLight);
 
-    const coolRim = new THREE.DirectionalLight(0x7aa8d6, 0.95);
+    const coolRim = new THREE.DirectionalLight(0x7aa8d6, 0.55);
     coolRim.position.set(-18, 15, -12);
     this.scene.add(coolRim);
 
-    this.backRim = new THREE.DirectionalLight(COLORS.amber, 1.35);
+    this.backRim = new THREE.DirectionalLight(COLORS.amber, 0.65);
     this.backRim.position.set(0, 14, -70);
     this.scene.add(this.backRim);
   }
@@ -246,7 +246,7 @@ export class World {
     this.beaconSlitMat = new THREE.MeshBasicMaterial({
       color: COLORS.amber,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.28,
       fog: false,
     });
     const slit = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 100), this.beaconSlitMat);
@@ -549,20 +549,20 @@ export class World {
     const comboBoost = Math.min(1, (combo - 1) / 5);
     const vis = Math.max(0.08, 1 - blackoutDim);
     this.slitMat.color.lerp(this.targetAccentColor, lerpRate);
-    this.slitMat.opacity = Math.min(1, (0.62 + beatPulse * 0.3 + comboBoost * 0.22) * vis);
+    this.slitMat.opacity = Math.min(0.65, (0.36 + comboBoost * 0.12) * vis);
 
     this.shaftMat.color.lerp(this.targetAccentColor, lerpRate);
-    this.shaftMat.opacity = (0.24 + beatPulse * 0.16 + comboBoost * 0.14) * vis;
+    this.shaftMat.opacity = (0.09 + comboBoost * 0.05) * vis;
 
     this.railMat.emissive.lerp(this.targetAccentColor, lerpRate);
-    this.railMat.emissiveIntensity = (0.5 + beatPulse * 0.5 + comboBoost * 0.45) * vis;
+    this.railMat.emissiveIntensity = (0.32 + comboBoost * 0.18) * vis;
 
     this.backRim.color.lerp(this.targetAccentColor, lerpRate);
-    this.backRim.intensity = (1.2 + beatPulse * 0.45 + comboBoost * 0.35) * vis;
+    this.backRim.intensity = (0.62 + comboBoost * 0.15) * vis;
 
     if (this.beaconSlitMat) {
       this.beaconSlitMat.color.lerp(this.targetAccentColor, lerpRate);
-      this.beaconSlitMat.opacity = (0.72 + beatPulse * 0.25 + Math.sin(elapsed * 2.0) * 0.06) * vis;
+      this.beaconSlitMat.opacity = 0.26 * vis;
     }
   }
 }

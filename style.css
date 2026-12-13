@@ -90,15 +90,15 @@ html, body {
   transition: opacity 240ms ease-out;
 }
 #flash-overlay.flash-gold {
-  background: radial-gradient(circle at 50% 60%, rgba(229, 184, 75, 0.2), transparent 70%);
+  background: radial-gradient(circle at 50% 60%, rgba(229, 184, 75, 0.09), transparent 70%);
   opacity: 1;
 }
 #flash-overlay.flash-crimson {
-  background: radial-gradient(circle at 50% 50%, rgba(255, 36, 72, 0.42), rgba(255, 36, 72, 0.08));
+  background: radial-gradient(circle at 50% 50%, rgba(255, 36, 72, 0.22), rgba(255, 36, 72, 0.04));
   opacity: 1;
 }
 #flash-overlay.flash-ice {
-  background: radial-gradient(circle at 50% 55%, rgba(245, 244, 240, 0.28), transparent 70%);
+  background: radial-gradient(circle at 50% 55%, rgba(245, 244, 240, 0.12), transparent 70%);
   opacity: 1;
 }
 
