@@ -24,16 +24,16 @@ export function createMonolithEnvMap(renderer) {
   ctx.fillStyle = skyGrad;
   ctx.fillRect(0, 0, w, h);
 
-  // Soft studio overhead softbox strips (subtle, zero floor glare)
+  // Studio overhead softbox strips for rich metallic reflections
   const goldStrip = ctx.createLinearGradient(0, 14, 0, 74);
   goldStrip.addColorStop(0, 'rgba(245, 200, 110, 0)');
-  goldStrip.addColorStop(0.5, 'rgba(245, 200, 110, 0.16)');
+  goldStrip.addColorStop(0.5, 'rgba(245, 200, 110, 0.72)');
   goldStrip.addColorStop(1, 'rgba(245, 200, 110, 0)');
   ctx.fillStyle = goldStrip;
   ctx.fillRect(0, 14, w, 60);
 
   // Crisp cool-steel architectural side key strips
-  ctx.fillStyle = 'rgba(150, 195, 230, 0.18)';
+  ctx.fillStyle = 'rgba(150, 195, 230, 0.48)';
   ctx.fillRect(w * 0.16, h * 0.22, 34, h * 0.48);
   ctx.fillRect(w * 0.78, h * 0.22, 34, h * 0.48);
 
@@ -134,10 +134,10 @@ function createWetFloorShaderMaterial() {
 
         // Crisp architectural expansion joints & subtle 3-lane hairlines
         float slabZ = abs(fract(zScrolled / 12.0) - 0.5);
-        float seamLine = smoothstep(0.485, 0.498, slabZ) * 0.14;
+        float seamLine = smoothstep(0.485, 0.498, slabZ) * (0.20 + uBeat * 0.10);
 
-        float lane1 = exp(-abs(abs(x) - 1.55) * 42.0) * 0.16;
-        float edgeRail = exp(-abs(abs(x) - 4.72) * 28.0) * 0.42;
+        float lane1 = exp(-abs(abs(x) - 1.55) * 42.0) * 0.22;
+        float edgeRail = exp(-abs(abs(x) - 4.72) * 28.0) * (0.68 + uBeat * 0.22);
 
         vec3 col = uAccent * (seamLine + lane1 + edgeRail);
 
@@ -187,11 +187,11 @@ export class World {
     this.scene.background = new THREE.Color(COLORS.bg);
     this.scene.fog = new THREE.FogExp2(COLORS.fog, SECTORS[0].fogDensity);
 
-    const hemi = new THREE.HemisphereLight(0x526585, 0x09090d, 0.65);
+    const hemi = new THREE.HemisphereLight(0x526585, 0x09090d, 1.05);
     this.scene.add(hemi);
 
     // Real Shadow-Casting Key Light
-    this.keyLight = new THREE.DirectionalLight(0xfff1d6, 1.25);
+    this.keyLight = new THREE.DirectionalLight(0xfff1d6, 1.85);
     this.keyLight.position.set(12, 26, 10);
     this.keyLight.castShadow = true;
     this.keyLight.shadow.mapSize.width = 1024;
@@ -205,9 +205,14 @@ export class World {
     this.keyLight.shadow.bias = -0.0008;
     this.scene.add(this.keyLight);
 
-    const coolRim = new THREE.DirectionalLight(0x7aa8d6, 0.55);
+    const coolRim = new THREE.DirectionalLight(0x7aa8d6, 0.9);
     coolRim.position.set(-18, 15, -12);
     this.scene.add(coolRim);
+
+    // Dimmed forward horizon rim (keeps silhouettes crisp without glaring into camera)
+    this.backRim = new THREE.DirectionalLight(COLORS.amber, 0.28);
+    this.backRim.position.set(0, 14, -70);
+    this.scene.add(this.backRim);
   }
 
   _setupDistantBeacon() {
@@ -262,13 +267,13 @@ export class World {
   }
 
   _buildPooledCorridor() {
-    // Shadow-receiving dark brutalist matte obsidian deck base (zero glare)
+    // Shadow-receiving dark brutalist obsidian deck base (rich reflections, zero front glare)
     const deckGeo = new THREE.BoxGeometry(TRACK.width, 0.8, TRACK.segmentLength);
     const deckMat = new THREE.MeshStandardMaterial({
-      color: 0x0b0c11,
-      roughness: 0.84,
-      metalness: 0.16,
-      envMapIntensity: 0.2,
+      color: 0x0d0e14,
+      roughness: 0.30,
+      metalness: 0.74,
+      envMapIntensity: 1.1,
     });
 
     const railGeo = new THREE.BoxGeometry(0.24, 0.36, TRACK.segmentLength);
@@ -528,17 +533,17 @@ export class World {
     const comboBoost = Math.min(1, (combo - 1) / 5);
     const vis = Math.max(0.08, 1 - blackoutDim);
     this.slitMat.color.lerp(this.targetAccentColor, lerpRate);
-    this.slitMat.opacity = Math.min(0.65, (0.36 + comboBoost * 0.12) * vis);
+    this.slitMat.opacity = Math.min(1, (0.58 + beatPulse * 0.24 + comboBoost * 0.2) * vis);
 
     this.shaftMat.color.lerp(this.targetAccentColor, lerpRate);
-    this.shaftMat.opacity = (0.09 + comboBoost * 0.05) * vis;
+    this.shaftMat.opacity = (0.18 + beatPulse * 0.1 + comboBoost * 0.1) * vis;
 
     this.railMat.emissive.lerp(this.targetAccentColor, lerpRate);
-    this.railMat.emissiveIntensity = (0.32 + comboBoost * 0.18) * vis;
+    this.railMat.emissiveIntensity = (0.48 + beatPulse * 0.32 + comboBoost * 0.35) * vis;
 
     if (this.backRim) {
       this.backRim.color.lerp(this.targetAccentColor, lerpRate);
-      this.backRim.intensity = (0.62 + comboBoost * 0.15) * vis;
+      this.backRim.intensity = (0.28 + comboBoost * 0.1) * vis;
     }
 
     if (this.beaconSlitMat) {
