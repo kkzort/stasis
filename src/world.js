@@ -33,17 +33,9 @@ export function createMonolithEnvMap(renderer) {
   ctx.fillRect(0, 14, w, 60);
 
   // Crisp cool-steel architectural side key strips
-  ctx.fillStyle = 'rgba(150, 195, 230, 0.52)';
+  ctx.fillStyle = 'rgba(150, 195, 230, 0.35)';
   ctx.fillRect(w * 0.16, h * 0.22, 34, h * 0.48);
   ctx.fillRect(w * 0.78, h * 0.22, 34, h * 0.48);
-
-  // Warm horizon aperture bloom
-  const hor = ctx.createRadialGradient(w * 0.5, h * 0.48, 4, w * 0.5, h * 0.48, 105);
-  hor.addColorStop(0, 'rgba(255, 214, 130, 1)');
-  hor.addColorStop(0.38, 'rgba(229, 184, 75, 0.34)');
-  hor.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = hor;
-  ctx.fillRect(0, 0, w, h);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.mapping = THREE.EquirectangularReflectionMapping;
@@ -147,15 +139,12 @@ function createWetFloorShaderMaterial() {
         float lane1 = exp(-abs(abs(x) - 1.55) * 42.0) * 0.16;
         float edgeRail = exp(-abs(abs(x) - 4.72) * 28.0) * 0.42;
 
-        // Subtle horizon specular reflection down the wet center lane
-        float centerGlint = exp(-x * x * 0.22) * (0.04 + wetSheen * 0.7) * smoothstep(2.0, -75.0, z);
-
-        vec3 col = uAccent * (seamLine + lane1 + edgeRail + centerGlint);
+        vec3 col = uAccent * (seamLine + lane1 + edgeRail);
 
         // Subtle cool slate tint in Stasis
         col = mix(col, col * vec3(0.86, 0.94, 1.08), uStasis * 0.35);
 
-        float alpha = clamp((seamLine + lane1 + edgeRail + centerGlint) * distFade, 0.0, 0.95);
+        float alpha = clamp((seamLine + lane1 + edgeRail) * distFade, 0.0, 0.95);
         gl_FragColor = vec4(col, alpha);
       }
     `,
@@ -188,7 +177,6 @@ export class World {
     }
 
     this._setupLighting();
-    this._setupDistantBeacon();
     this._buildWetFloorShader();
     this._buildPooledCorridor();
     this._buildFloatingMonoliths();
@@ -220,10 +208,6 @@ export class World {
     const coolRim = new THREE.DirectionalLight(0x7aa8d6, 0.55);
     coolRim.position.set(-18, 15, -12);
     this.scene.add(coolRim);
-
-    this.backRim = new THREE.DirectionalLight(COLORS.amber, 0.65);
-    this.backRim.position.set(0, 14, -70);
-    this.scene.add(this.backRim);
   }
 
   _setupDistantBeacon() {
@@ -398,11 +382,6 @@ export class World {
         );
         archAccent.position.set(0, 11.65, 1.12);
         seg.add(archAccent);
-
-        const shaft = new THREE.Mesh(shaftGeo, this.shaftMat);
-        shaft.position.set(i % 4 === 0 ? -1.5 : 1.5, 7.6, 0.6);
-        shaft.rotation.z = i % 4 === 0 ? -0.25 : 0.25;
-        seg.add(shaft);
       }
 
       this.group.add(seg);
@@ -557,8 +536,10 @@ export class World {
     this.railMat.emissive.lerp(this.targetAccentColor, lerpRate);
     this.railMat.emissiveIntensity = (0.32 + comboBoost * 0.18) * vis;
 
-    this.backRim.color.lerp(this.targetAccentColor, lerpRate);
-    this.backRim.intensity = (0.62 + comboBoost * 0.15) * vis;
+    if (this.backRim) {
+      this.backRim.color.lerp(this.targetAccentColor, lerpRate);
+      this.backRim.intensity = (0.62 + comboBoost * 0.15) * vis;
+    }
 
     if (this.beaconSlitMat) {
       this.beaconSlitMat.color.lerp(this.targetAccentColor, lerpRate);
