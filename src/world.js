@@ -24,16 +24,16 @@ export function createMonolithEnvMap(renderer) {
   ctx.fillStyle = skyGrad;
   ctx.fillRect(0, 0, w, h);
 
-  // Soft studio overhead softbox strips
+  // Soft studio overhead softbox strips (subtle, zero floor glare)
   const goldStrip = ctx.createLinearGradient(0, 14, 0, 74);
   goldStrip.addColorStop(0, 'rgba(245, 200, 110, 0)');
-  goldStrip.addColorStop(0.5, 'rgba(245, 200, 110, 0.92)');
+  goldStrip.addColorStop(0.5, 'rgba(245, 200, 110, 0.16)');
   goldStrip.addColorStop(1, 'rgba(245, 200, 110, 0)');
   ctx.fillStyle = goldStrip;
   ctx.fillRect(0, 14, w, 60);
 
   // Crisp cool-steel architectural side key strips
-  ctx.fillStyle = 'rgba(150, 195, 230, 0.35)';
+  ctx.fillStyle = 'rgba(150, 195, 230, 0.18)';
   ctx.fillRect(w * 0.16, h * 0.22, 34, h * 0.48);
   ctx.fillRect(w * 0.78, h * 0.22, 34, h * 0.48);
 
@@ -262,13 +262,13 @@ export class World {
   }
 
   _buildPooledCorridor() {
-    // Shadow-receiving dark brutalist obsidian deck base
+    // Shadow-receiving dark brutalist matte obsidian deck base (zero glare)
     const deckGeo = new THREE.BoxGeometry(TRACK.width, 0.8, TRACK.segmentLength);
     const deckMat = new THREE.MeshStandardMaterial({
-      color: 0x0d0e14,
-      roughness: 0.26,
-      metalness: 0.78,
-      envMapIntensity: 1.25,
+      color: 0x0b0c11,
+      roughness: 0.84,
+      metalness: 0.16,
+      envMapIntensity: 0.2,
     });
 
     const railGeo = new THREE.BoxGeometry(0.24, 0.36, TRACK.segmentLength);
