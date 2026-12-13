@@ -478,10 +478,11 @@ export class World {
     this.scene.background.setHex(themeObj.bg);
   }
 
-  update(speed, gameDt, elapsed, rawDt = 0.016, beatPulse = 0, combo = 1, player = null, stasisBlend = 0, blackoutDim = 0) {
+  update(speed, gameDt, elapsed, rawDt = 0.016, beatPulse = 0, combo = 1, player = null, stasisBlend = 0, blackoutDim = 0, sectorIdx = 0) {
     const dz = speed * gameDt;
     this.scrollDist += dz;
     const totalLength = TRACK.segmentCount * TRACK.segmentLength;
+    const lateChaos = sectorIdx >= 2 ? (sectorIdx - 1) * 0.65 : 0;
 
     for (let i = 0; i < this.segments.length; i++) {
       const seg = this.segments[i];
@@ -494,9 +495,9 @@ export class World {
 
     for (let i = 0; i < this.floatingMonoliths.length; i++) {
       const m = this.floatingMonoliths[i];
-      m.mesh.position.z += dz * m.parallax;
-      m.mesh.position.y = m.baseY + Math.sin(elapsed * 0.8 + m.phase) * 0.85;
-      m.mesh.rotation.y += m.rotSpeed * gameDt;
+      m.mesh.position.z += dz * m.parallax * (1 + lateChaos * 0.35);
+      m.mesh.position.y = m.baseY + Math.sin(elapsed * (0.8 + lateChaos * 0.6) + m.phase) * (0.85 + lateChaos * 0.55);
+      m.mesh.rotation.y += m.rotSpeed * (1 + lateChaos * 1.4) * gameDt;
       if (m.mesh.position.z > 24) {
         this._randomizeMonolith(m.mesh, -160 - Math.random() * 35);
         m.baseY = m.mesh.position.y;
@@ -505,11 +506,12 @@ export class World {
 
     for (let i = 0; i < this.speedStreaks.length; i++) {
       const s = this.speedStreaks[i];
-      s.mesh.position.z += dz * s.speedMult;
+      s.mesh.position.z += dz * s.speedMult * (1 + lateChaos * 0.35);
       if (s.mesh.position.z > 18) {
         this._randomizeStreak(s.mesh, -125 - Math.random() * 35);
       }
     }
+    this.streakMat.opacity = Math.min(0.85, 0.52 + lateChaos * 0.18);
 
     if (this.horizonRing) {
       this.horizonRing.rotation.z += gameDt * 0.08 + rawDt * 0.02;

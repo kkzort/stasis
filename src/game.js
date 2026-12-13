@@ -18,7 +18,7 @@ const I18N = {
   tr: {
     market: 'MARKET', chars_tab: 'KARAKTERLER', upgrades: 'GELİŞTİRME', records: 'KAYITLAR', crystals_lbl: 'VERİ KRİSTALİ', ship_lbl: 'KARAKTER SEÇİMİ', theme_lbl: 'ATMOSFER TEMASI',
     tagline: 'Basılı tut zaman aksın. Bırak, dursun.', tap_start: 'BAŞLAMAK İÇİN DOKUN', rewind_title: 'ZAMAN KIRILMASI', rewind_desc: 'Son 1.5 saniyeyi geriye sarıp tekrar dene.', rewind_cta: '↺ ZAMANI GERİ SAR', skip: 'Geç',
-    paused: 'DURAKLATILDI', settings: 'AYARLAR', resume: 'DEVAM ET', close: 'KAPAT', lang_lbl: 'Dil', sens_lbl: 'Hassasiyet', sound_lbl: 'Ses', qual_lbl: 'Grafik', haptics_lbl: 'Titreşim', shake_lbl: 'Sarsıntı',
+    paused: 'DURAKLATILDI', settings: 'AYARLAR', resume: 'DEVAM ET', close: 'KAPAT', lang_lbl: 'Dil', sens_lbl: 'Hassasiyet', sound_lbl: 'Ses', music_lbl: 'Müzik', sfx_lbl: 'Efektler', qual_lbl: 'Grafik', haptics_lbl: 'Titreşim', shake_lbl: 'Sarsıntı',
     on: 'Açık', off: 'Kapalı', q_high: 'Yüksek', q_perf: 'Performans', restart: 'Yeniden Başla', main_menu: 'Ana Menü', reset_data: 'Verileri Sıfırla', reset_confirm: 'Emin misin? Tekrar dokun',
     new_record: 'YENİ REKOR (+5 ◆)', best: 'En İyi', combo: 'Kombo', retry: 'TEKRAR DENE', share_card: 'Skor Kartı', selected: 'SEÇİLİ', select: 'SEÇ',
     missions_lbl: 'GÖREVLER', logs_lbl: 'MONOLİT KAYITLARI', ach_lbl: 'BAŞARIMLAR', dist_lbl: 'Mesafe',
@@ -33,7 +33,7 @@ const I18N = {
   en: {
     market: 'MARKET', chars_tab: 'CHARACTERS', upgrades: 'UPGRADES', records: 'RECORDS', crystals_lbl: 'DATA CRYSTALS', ship_lbl: 'SELECT CHARACTER', theme_lbl: 'ATMOSPHERE THEME',
     tagline: 'Hold to flow time. Release to freeze.', tap_start: 'TAP TO LAUNCH', rewind_title: 'TIME FRACTURE', rewind_desc: 'Rewind the last 1.5 seconds and try again.', rewind_cta: '↺ REWIND TIME', skip: 'Skip',
-    paused: 'PAUSED', settings: 'SETTINGS', resume: 'RESUME', close: 'CLOSE', lang_lbl: 'Language', sens_lbl: 'Sensitivity', sound_lbl: 'Audio', qual_lbl: 'Graphics', haptics_lbl: 'Haptics', shake_lbl: 'Camera Shake',
+    paused: 'PAUSED', settings: 'SETTINGS', resume: 'RESUME', close: 'CLOSE', lang_lbl: 'Language', sens_lbl: 'Sensitivity', sound_lbl: 'Audio', music_lbl: 'Music', sfx_lbl: 'SFX', qual_lbl: 'Graphics', haptics_lbl: 'Haptics', shake_lbl: 'Camera Shake',
     on: 'On', off: 'Off', q_high: 'High', q_perf: 'Performance', restart: 'Restart', main_menu: 'Main Menu', reset_data: 'Reset Data', reset_confirm: 'Tap again to confirm',
     new_record: 'NEW RECORD (+5 ◆)', best: 'Best', combo: 'Combo', retry: 'TRY AGAIN', share_card: 'Score Card', selected: 'ACTIVE', select: 'SELECT',
     missions_lbl: 'MISSIONS', logs_lbl: 'MONOLITH LOGS', ach_lbl: 'ACHIEVEMENTS', dist_lbl: 'Distance',
@@ -48,7 +48,7 @@ const I18N = {
   de: {
     market: 'MARKT', chars_tab: 'CHARAKTERE', upgrades: 'UPGRADES', records: 'DATEN', crystals_lbl: 'DATENKRISTALLE', ship_lbl: 'CHARAKTER WÄHLEN', theme_lbl: 'ATMOSPHÄRE',
     tagline: 'Halten für Zeitfluss. Loslassen stoppt.', tap_start: 'TIPPEN ZUM STARTEN', rewind_title: 'ZEITBRUCH', rewind_desc: 'Spule die letzten 1,5 Sekunden zurück.', rewind_cta: '↺ ZEIT ZURÜCKSPULEN', skip: 'Überspringen',
-    paused: 'PAUSIERT', settings: 'EINSTELLUNGEN', resume: 'WEITER', close: 'SCHLIESSEN', lang_lbl: 'Sprache', sens_lbl: 'Empfindlichkeit', sound_lbl: 'Ton', qual_lbl: 'Grafik', haptics_lbl: 'Vibration', shake_lbl: 'Kamera-Wackeln',
+    paused: 'PAUSIERT', settings: 'EINSTELLUNGEN', resume: 'WEITER', close: 'SCHLIESSEN', lang_lbl: 'Sprache', sens_lbl: 'Empfindlichkeit', sound_lbl: 'Ton', music_lbl: 'Musik', sfx_lbl: 'Effekte', qual_lbl: 'Grafik', haptics_lbl: 'Vibration', shake_lbl: 'Kamera-Wackeln',
     on: 'An', off: 'Aus', q_high: 'Hoch', q_perf: 'Leistung', restart: 'Neustart', main_menu: 'Hauptmenü', reset_data: 'Daten löschen', reset_confirm: 'Erneut tippen',
     new_record: 'NEUER REKORD (+5 ◆)', best: 'Beste', combo: 'Kombo', retry: 'NOCHMAL', share_card: 'Punktekarte', selected: 'AKTIV', select: 'WÄHLEN',
     missions_lbl: 'MISSIONEN', logs_lbl: 'MONOLITH-LOGS', ach_lbl: 'ERFOLGE', dist_lbl: 'Distanz',
@@ -63,7 +63,7 @@ const I18N = {
   es: {
     market: 'TIENDA', chars_tab: 'PERSONAJES', upgrades: 'MEJORAS', records: 'REGISTROS', crystals_lbl: 'CRISTALES DE DATOS', ship_lbl: 'ELEGIR PERSONAJE', theme_lbl: 'TEMA ATMOSFÉRICO',
     tagline: 'Mantén para fluir. Suelta para congelar.', tap_start: 'TOCA PARA INICIAR', rewind_title: 'FRACTURA TEMPORAL', rewind_desc: 'Rebobina los últimos 1.5 segundos.', rewind_cta: '↺ REBOBINAR TIEMPO', skip: 'Omitir',
-    paused: 'EN PAUSA', settings: 'AJUSTES', resume: 'CONTINUAR', close: 'CERRAR', lang_lbl: 'Idioma', sens_lbl: 'Sensibilidad', sound_lbl: 'Sonido', qual_lbl: 'Gráficos', haptics_lbl: 'Vibración', shake_lbl: 'Sacudida',
+    paused: 'EN PAUSA', settings: 'AJUSTES', resume: 'CONTINUAR', close: 'CERRAR', lang_lbl: 'Idioma', sens_lbl: 'Sensibilidad', sound_lbl: 'Sonido', music_lbl: 'Música', sfx_lbl: 'Efectos', qual_lbl: 'Gráficos', haptics_lbl: 'Vibración', shake_lbl: 'Sacudida',
     on: 'Sí', off: 'No', q_high: 'Alta', q_perf: 'Rendimiento', restart: 'Reiniciar', main_menu: 'Menú Principal', reset_data: 'Borrar Datos', reset_confirm: 'Toca otra vez',
     new_record: 'NUEVO RÉCORD (+5 ◆)', best: 'Récord', combo: 'Combo', retry: 'REINTENTAR', share_card: 'Tarjeta', selected: 'ACTIVO', select: 'ELEGIR',
     missions_lbl: 'MISIONES', logs_lbl: 'REGISTROS', ach_lbl: 'LOGROS', dist_lbl: 'Distancia',
@@ -142,7 +142,8 @@ export class StasisGame {
       goNewBest: document.getElementById('go-new-best'),
       btnStart: document.getElementById('btn-start'),
       btnRestart: document.getElementById('btn-restart'),
-      btnSound: document.getElementById('btn-sound'),
+      btnMusic: document.getElementById('btn-music'),
+      btnSfx: document.getElementById('btn-sfx'),
       btnPause: document.getElementById('btn-pause'),
     };
 
@@ -556,9 +557,11 @@ export class StasisGame {
         quality: parsed.quality === 'perf' ? 'perf' : 'high',
         haptics: parsed.haptics !== false,
         shake: parsed.shake !== false,
+        music: parsed.music !== false,
+        sfx: parsed.sfx !== false,
       };
     } catch {
-      return { lang: 'tr', sensitivity: 1.0, quality: 'high', haptics: true, shake: true };
+      return { lang: 'tr', sensitivity: 1.0, quality: 'high', haptics: true, shake: true, music: true, sfx: true };
     }
   }
 
@@ -573,7 +576,10 @@ export class StasisGame {
     this.ui.setSensVal.textContent = `${this.settings.sensitivity.toFixed(1)}×`;
     this.ui.btnQualHigh.classList.toggle('active', this.settings.quality === 'high');
     this.ui.btnQualPerf.classList.toggle('active', this.settings.quality === 'perf');
-    if (this.ui.btnSound) this.ui.btnSound.textContent = this.audio.muted ? this._t('off') : this._t('on');
+    this.audio.setMusicMuted(!this.settings.music);
+    this.audio.setSfxMuted(!this.settings.sfx);
+    if (this.ui.btnMusic) this.ui.btnMusic.textContent = this.settings.music ? this._t('on') : this._t('off');
+    if (this.ui.btnSfx) this.ui.btnSfx.textContent = this.settings.sfx ? this._t('on') : this._t('off');
     if (this.ui.btnHaptics) this.ui.btnHaptics.textContent = this.settings.haptics ? this._t('on') : this._t('off');
     if (this.ui.btnShake) this.ui.btnShake.textContent = this.settings.shake ? this._t('on') : this._t('off');
     if (this.ui.langSwitch) {
@@ -672,12 +678,24 @@ export class StasisGame {
       this.startGame();
     });
 
-    this.ui.btnSound.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.audio.init();
-      this.audio.toggleMute();
-      this._syncSettingsUI();
-    });
+    if (this.ui.btnMusic) {
+      this.ui.btnMusic.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.audio.init();
+        this.settings.music = !this.settings.music;
+        this._syncSettingsUI();
+        this._saveSettings();
+      });
+    }
+    if (this.ui.btnSfx) {
+      this.ui.btnSfx.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.audio.init();
+        this.settings.sfx = !this.settings.sfx;
+        this._syncSettingsUI();
+        this._saveSettings();
+      });
+    }
 
     if (this.ui.btnHaptics) {
       this.ui.btnHaptics.addEventListener('click', (e) => {
@@ -1328,6 +1346,8 @@ export class StasisGame {
     if (prevStasis && !this.stasisActive) {
       this.lastStasisExitTime = performance.now();
       this.echoLife = 1.1;
+      // 3D Time-Resume Shockwave Ring expanding from vessel
+      this.player.triggerNearMissRing();
       this.particles.spawnNearMissSparks(this.player.x, this.player.y, 0);
     }
     if (this.echoLife > 0) this.echoLife = Math.max(0, this.echoLife - rawDt);
@@ -1412,7 +1432,7 @@ export class StasisGame {
     }
 
     const stasisBlend = Math.max(0, Math.min(1, (1 - this.timeScale) / 0.95));
-    this.world.update(this.speed, gameDt, this.gameTime, rawDt, this.audio.beatPulse, this.combo, this.player, stasisBlend, this.blackoutDim);
+    this.world.update(this.speed, gameDt, this.gameTime, rawDt, this.audio.beatPulse, this.combo, this.player, stasisBlend, this.blackoutDim, this.sectorIndex);
     const { jumpedFromBuffer } = this.player.update(gameDt, rawDt, this.timeScale, this.realElapsed, false);
     if (jumpedFromBuffer) this.audio.playJump();
     if (this.player.justLanded) this.cameraDip = 0.25;
@@ -1574,7 +1594,17 @@ export class StasisGame {
     let targetCamX, targetCamY, targetCamZ;
     let lookX, lookY, lookZ;
 
-    if (attractMode) {
+    const marketOpen = this.ui.screenHangar && !this.ui.screenHangar.classList.contains('hidden');
+    if (marketOpen) {
+      // 3D Showroom Orbit Camera focused closely on the selected vessel
+      const orbitAngle = this.realElapsed * 0.55;
+      targetCamX = this.player.x + Math.sin(orbitAngle) * 2.65;
+      targetCamY = this.player.y + 1.05;
+      targetCamZ = Math.cos(orbitAngle) * 2.65;
+      lookX = this.player.x;
+      lookY = this.player.y - 0.12;
+      lookZ = 0;
+    } else if (attractMode) {
       // Dramatic cinematic hero side-angle with live 3D parallax
       targetCamX = this.player.x + 2.35 + Math.sin(this.realElapsed * 0.35) * 0.35 + this.parallaxX;
       targetCamY = 1.85 + this.parallaxY;

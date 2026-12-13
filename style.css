@@ -56,6 +56,19 @@ html, body {
   width: 100%;
   height: 100%;
   touch-action: none;
+  transition: filter 240ms ease;
+}
+
+#game-root.in-stasis #game-canvas {
+  filter: saturate(0.76) contrast(1.06) hue-rotate(-6deg);
+}
+
+#screen-hangar.sheet-backdrop {
+  background: linear-gradient(180deg, rgba(6, 7, 10, 0.28) 0%, rgba(6, 7, 10, 0.86) 58%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  align-items: flex-end;
+  padding-bottom: max(22px, env(safe-area-inset-bottom));
 }
 
 .hidden { display: none !important; }

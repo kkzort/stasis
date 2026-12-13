@@ -18,6 +18,8 @@ export class SoundEngine {
     this.noiseBuffer = null;
 
     this.muted = false;
+    this.musicMuted = false;
+    this.sfxMuted = false;
     this.initialized = false;
     this.inStasis = false;
     this.isPlaying = false;
@@ -62,6 +64,14 @@ export class SoundEngine {
     this.masterGain = this.ctx.createGain();
     this.masterGain.gain.value = this.muted ? 0 : 0.65;
 
+    this.musicGain = this.ctx.createGain();
+    this.musicGain.gain.value = this.musicMuted ? 0 : 1.0;
+
+    this.sfxGain = this.ctx.createGain();
+    this.sfxGain.gain.value = this.sfxMuted ? 0 : 1.0;
+
+    this.musicGain.connect(this.lowpass);
+    this.sfxGain.connect(this.compressor);
     this.lowpass.connect(this.compressor);
     this.compressor.connect(this.masterGain);
     this.masterGain.connect(this.ctx.destination);
@@ -110,9 +120,25 @@ export class SoundEngine {
     });
 
     padFilter.connect(this.padGain);
-    this.padGain.connect(this.lowpass);
+    this.padGain.connect(this.musicGain);
 
     this.initialized = true;
+  }
+
+  setMusicMuted(muted) {
+    this.musicMuted = muted;
+    if (!this.initialized || !this.musicGain) return;
+    const now = this.ctx.currentTime;
+    this.musicGain.gain.cancelScheduledValues(now);
+    this.musicGain.gain.setTargetAtTime(muted ? 0 : 1.0, now, 0.04);
+  }
+
+  setSfxMuted(muted) {
+    this.sfxMuted = muted;
+    if (!this.initialized || !this.sfxGain) return;
+    const now = this.ctx.currentTime;
+    this.sfxGain.gain.cancelScheduledValues(now);
+    this.sfxGain.gain.setTargetAtTime(muted ? 0 : 1.0, now, 0.04);
   }
 
   setMuted(muted) {
@@ -174,7 +200,7 @@ export class SoundEngine {
     }
 
     // Calm, hypnotic rhythmic pulse (~105 BPM, quarter/eighth feel)
-    if (this.isPlaying) {
+    if (this.isPlaying && !this.musicMuted) {
       const effectiveRate = 0.25 + 0.75 * timeScale;
       this.pulseAccumulator += rawDt * effectiveRate;
       const stepDuration = 0.285;
@@ -207,7 +233,7 @@ export class SoundEngine {
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
 
       osc.connect(gain);
-      gain.connect(this.lowpass);
+      gain.connect(this.musicGain);
       osc.start(now);
       osc.stop(now + 0.52);
     }
@@ -226,7 +252,7 @@ export class SoundEngine {
       g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
       src.connect(bp);
       bp.connect(g);
-      g.connect(this.lowpass);
+      g.connect(this.musicGain);
       src.start(now);
       src.stop(now + 0.06);
     }
@@ -246,7 +272,7 @@ export class SoundEngine {
       gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.72);
 
       osc.connect(gain);
-      gain.connect(this.lowpass);
+      gain.connect(this.musicGain);
       osc.start(now);
       osc.stop(now + 0.76);
     }
@@ -263,14 +289,14 @@ export class SoundEngine {
       gain.gain.linearRampToValueAtTime(0.018, now + 0.016);
       gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
       osc.connect(gain);
-      gain.connect(this.lowpass);
+      gain.connect(this.musicGain);
       osc.start(now);
       osc.stop(now + 0.46);
     }
   }
 
   _triggerSoftHeartbeat() {
-    if (this.muted) return;
+    if (this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
@@ -287,7 +313,7 @@ export class SoundEngine {
   }
 
   playStasisTransition(entering) {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     if (this.inStasis === entering) return;
     this.inStasis = entering;
 
@@ -317,7 +343,7 @@ export class SoundEngine {
   }
 
   playJump() {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
@@ -334,7 +360,7 @@ export class SoundEngine {
   }
 
   playNearMiss(combo = 1, isPerfect = false) {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
 
     // Gentle silky air whoosh
@@ -381,7 +407,7 @@ export class SoundEngine {
   }
 
   playOverdrive() {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     [349.23, 440, 523.25, 659.25].forEach((f, i) => {
       const o = this.ctx.createOscillator();
@@ -399,7 +425,7 @@ export class SoundEngine {
   }
 
   playShieldBreak() {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
@@ -416,7 +442,7 @@ export class SoundEngine {
   }
 
   playSectorTransition() {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     [293.66, 440.0].forEach((f, i) => {
       const o = this.ctx.createOscillator();
@@ -434,7 +460,7 @@ export class SoundEngine {
   }
 
   playDash() {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
@@ -451,7 +477,7 @@ export class SoundEngine {
   }
 
   playShard() {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     [659.25, 987.77].forEach((f, i) => {
       const o = this.ctx.createOscillator();
@@ -469,7 +495,7 @@ export class SoundEngine {
   }
 
   playBossBeam() {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
@@ -486,7 +512,7 @@ export class SoundEngine {
   }
 
   playGlassShatter() {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     [1318, 1760, 2093, 2637].forEach((f, i) => {
       const o = this.ctx.createOscillator();
@@ -505,7 +531,7 @@ export class SoundEngine {
   }
 
   playRewind() {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
@@ -522,7 +548,7 @@ export class SoundEngine {
   }
 
   playInvert() {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
@@ -539,7 +565,7 @@ export class SoundEngine {
   }
 
   playCrash() {
-    if (!this.initialized || !this.ctx || this.muted) return;
+    if (!this.initialized || !this.ctx || this.muted || this.sfxMuted) return;
     const now = this.ctx.currentTime;
     this.lowpass.frequency.setTargetAtTime(12000, now, 0.03);
 
