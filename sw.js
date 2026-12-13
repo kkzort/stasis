@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stasis-v10';
+const CACHE_NAME = 'stasis-v11';
 const ASSETS = [
   './',
   './index.html',

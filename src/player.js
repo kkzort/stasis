@@ -84,11 +84,11 @@ export class Player {
     });
 
     const goldCoreMat = new THREE.MeshStandardMaterial({
-      color: 0xfff3cc,
-      emissive: COLORS.amber,
-      emissiveIntensity: 2.8,
-      roughness: 0.1,
-      metalness: 0.25,
+      color: 0xe5b84b,
+      emissive: COLORS.gold,
+      emissiveIntensity: 0.9,
+      roughness: 0.25,
+      metalness: 0.35,
     });
 
     // Beveled Stealth Delta-Wing Hull (Valkyrie)
@@ -183,9 +183,9 @@ export class Player {
     const thrusterGeo = new THREE.ConeGeometry(0.085, 0.72, 10);
     thrusterGeo.rotateX(Math.PI / 2);
     const thrusterMat = new THREE.MeshBasicMaterial({
-      color: COLORS.amber,
+      color: COLORS.gold,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.45,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -257,8 +257,8 @@ export class Player {
     this.shockwave.position.y = 0.04;
     scene.add(this.shockwave);
 
-    // Subtle self-illumination light (does not cast a wide moving glow across the floor)
-    this.coreLight = new THREE.PointLight(COLORS.amber, 1.2, 3.2, 2.0);
+    // Zero floor glare from ship core
+    this.coreLight = new THREE.PointLight(COLORS.amber, 0, 1, 2.0);
     this.coreLight.position.set(0, 0.42, 0.15);
     this.group.add(this.coreLight);
   }
@@ -297,7 +297,7 @@ export class Player {
       new THREE.MeshBasicMaterial({
         vertexColors: true,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.24,
         side: THREE.DoubleSide,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
@@ -312,7 +312,7 @@ export class Player {
     for (let i = 0; i < this.trailCount; i++) {
       const pt = this.trailPoints[i];
       const frac = 1 - i / (this.trailCount - 1);
-      const halfWidth = 0.22 * frac;
+      const halfWidth = 0.11 * frac;
       const z = 0.78 + i * 0.34;
       const base = i * 6;
       pos[base] = pt.x - halfWidth;
