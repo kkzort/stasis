@@ -142,14 +142,14 @@ export class Player {
     this.hullChronos.visible = false;
     this.visual.add(this.hullChronos);
 
-    // Sculpted Dorsal Canopy Ridge
+    // Sculpted Dorsal Canopy Ridge (shown on sleek hull ships, hidden on ring ships)
     const canopyGeo = new THREE.ConeGeometry(0.22, 1.05, 4);
     canopyGeo.rotateX(-Math.PI / 2);
     canopyGeo.rotateZ(Math.PI / 4);
-    const canopy = new THREE.Mesh(canopyGeo, canopyMat);
-    canopy.scale.set(0.95, 0.62, 1.0);
-    canopy.position.set(0, 0.12, -0.05);
-    this.visual.add(canopy);
+    this.canopy = new THREE.Mesh(canopyGeo, canopyMat);
+    this.canopy.scale.set(0.95, 0.62, 1.0);
+    this.canopy.position.set(0, 0.12, -0.05);
+    this.visual.add(this.canopy);
 
     // Compact character-sized contact shadow directly beneath the ship
     this.contactShadow = new THREE.Mesh(
@@ -333,6 +333,7 @@ export class Player {
     if (this.hullSpectre) this.hullSpectre.visible = this.shipId === 'spectre';
     if (this.hullRonin) this.hullRonin.visible = this.shipId === 'ronin';
     if (this.hullChronos) this.hullChronos.visible = this.shipId === 'chronos';
+    if (this.canopy) this.canopy.visible = this.shipId !== 'monolith' && this.shipId !== 'chronos';
     if (this.core && this.core.material) this.core.material.emissive.setHex(accentHex);
   }
 
@@ -367,6 +368,7 @@ export class Player {
     this.nearMissRing.material.opacity = 0;
     this.visual.visible = true;
     this.ribbonMesh.visible = true;
+    if (this.contactShadow) this.contactShadow.visible = true;
     this.group.position.set(0, PLAYER.baseY, 0);
     this.visual.rotation.set(0, 0, 0);
 
@@ -393,6 +395,7 @@ export class Player {
     this.visual.visible = false;
     this.shieldMesh.visible = false;
     this.ribbonMesh.visible = false;
+    if (this.contactShadow) this.contactShadow.visible = false;
   }
 
   setTargetX(x) {

@@ -20,7 +20,7 @@ const I18N = {
     tagline: 'Basılı tut zaman aksın. Bırak, dursun.', tap_start: 'BAŞLAMAK İÇİN DOKUN', rewind_title: 'ZAMAN KIRILMASI', rewind_desc: 'Son 1.5 saniyeyi geriye sarıp tekrar dene.', rewind_cta: '↺ ZAMANI GERİ SAR', skip: 'Geç',
     paused: 'DURAKLATILDI', settings: 'AYARLAR', resume: 'DEVAM ET', close: 'KAPAT', lang_lbl: 'Dil', sens_lbl: 'Hassasiyet', sound_lbl: 'Ses', music_lbl: 'Müzik', sfx_lbl: 'Efektler', qual_lbl: 'Grafik', haptics_lbl: 'Titreşim', shake_lbl: 'Sarsıntı',
     on: 'Açık', off: 'Kapalı', q_high: 'Yüksek', q_perf: 'Performans', restart: 'Yeniden Başla', main_menu: 'Ana Menü', reset_data: 'Verileri Sıfırla', reset_confirm: 'Emin misin? Tekrar dokun',
-    new_record: 'YENİ REKOR (+5 ◆)', best: 'En İyi', combo: 'Kombo', retry: 'TEKRAR DENE', share_card: 'Skor Kartı', selected: 'SEÇİLİ', select: 'SEÇ',
+    new_record: 'YENİ REKOR (+5 ◆)', best: 'En İyi', best_caps: 'EN İYİ', score_caps: 'SKOR', free_run: 'SERBEST KOŞU', combo: 'Kombo', retry: 'TEKRAR DENE', share_card: 'Skor Kartı', selected: 'SEÇİLİ', select: 'SEÇ',
     missions_lbl: 'GÖREVLER', logs_lbl: 'MONOLİT KAYITLARI', ach_lbl: 'BAŞARIMLAR', dist_lbl: 'Mesafe',
     th_obsidian: 'Obsidyen & Altın', th_glacier: 'Buzul & Kobalt', th_copper: 'Kızıl Çöl & Bakır',
     sh_valkyrie: '+%20 Near-Miss Alanı', sh_apex: 'Hızlı Tepki · Uzun Faz', sh_monolith: 'Başlangıç Kalkanı', sh_spectre: '-%25 Stasis Tüketimi', sh_ronin: '×2 Kristal Puanı', sh_chronos: '2× Zamanı Geri Sarma',
@@ -35,7 +35,7 @@ const I18N = {
     tagline: 'Hold to flow time. Release to freeze.', tap_start: 'TAP TO LAUNCH', rewind_title: 'TIME FRACTURE', rewind_desc: 'Rewind the last 1.5 seconds and try again.', rewind_cta: '↺ REWIND TIME', skip: 'Skip',
     paused: 'PAUSED', settings: 'SETTINGS', resume: 'RESUME', close: 'CLOSE', lang_lbl: 'Language', sens_lbl: 'Sensitivity', sound_lbl: 'Audio', music_lbl: 'Music', sfx_lbl: 'SFX', qual_lbl: 'Graphics', haptics_lbl: 'Haptics', shake_lbl: 'Camera Shake',
     on: 'On', off: 'Off', q_high: 'High', q_perf: 'Performance', restart: 'Restart', main_menu: 'Main Menu', reset_data: 'Reset Data', reset_confirm: 'Tap again to confirm',
-    new_record: 'NEW RECORD (+5 ◆)', best: 'Best', combo: 'Combo', retry: 'TRY AGAIN', share_card: 'Score Card', selected: 'ACTIVE', select: 'SELECT',
+    new_record: 'NEW RECORD (+5 ◆)', best: 'Best', best_caps: 'BEST', score_caps: 'SCORE', free_run: 'ENDLESS RUN', combo: 'Combo', retry: 'TRY AGAIN', share_card: 'Score Card', selected: 'ACTIVE', select: 'SELECT',
     missions_lbl: 'MISSIONS', logs_lbl: 'MONOLITH LOGS', ach_lbl: 'ACHIEVEMENTS', dist_lbl: 'Distance',
     th_obsidian: 'Obsidian & Gold', th_glacier: 'Glacier & Cobalt', th_copper: 'Crimson & Copper',
     sh_valkyrie: '+20% Near-Miss Range', sh_apex: 'Fast Steer · Long Phase', sh_monolith: 'Starting Shield', sh_spectre: '-25% Stasis Drain', sh_ronin: '2× Crystal Score', sh_chronos: '2× Time Rewinds',
@@ -50,7 +50,7 @@ const I18N = {
     tagline: 'Halten für Zeitfluss. Loslassen stoppt.', tap_start: 'TIPPEN ZUM STARTEN', rewind_title: 'ZEITBRUCH', rewind_desc: 'Spule die letzten 1,5 Sekunden zurück.', rewind_cta: '↺ ZEIT ZURÜCKSPULEN', skip: 'Überspringen',
     paused: 'PAUSIERT', settings: 'EINSTELLUNGEN', resume: 'WEITER', close: 'SCHLIESSEN', lang_lbl: 'Sprache', sens_lbl: 'Empfindlichkeit', sound_lbl: 'Ton', music_lbl: 'Musik', sfx_lbl: 'Effekte', qual_lbl: 'Grafik', haptics_lbl: 'Vibration', shake_lbl: 'Kamera-Wackeln',
     on: 'An', off: 'Aus', q_high: 'Hoch', q_perf: 'Leistung', restart: 'Neustart', main_menu: 'Hauptmenü', reset_data: 'Daten löschen', reset_confirm: 'Erneut tippen',
-    new_record: 'NEUER REKORD (+5 ◆)', best: 'Beste', combo: 'Kombo', retry: 'NOCHMAL', share_card: 'Punktekarte', selected: 'AKTIV', select: 'WÄHLEN',
+    new_record: 'NEUER REKORD (+5 ◆)', best: 'Beste', best_caps: 'BESTE', score_caps: 'PUNKTE', free_run: 'ENDLOSLAUF', combo: 'Kombo', retry: 'NOCHMAL', share_card: 'Punktekarte', selected: 'AKTIV', select: 'WÄHLEN',
     missions_lbl: 'MISSIONEN', logs_lbl: 'MONOLITH-LOGS', ach_lbl: 'ERFOLGE', dist_lbl: 'Distanz',
     th_obsidian: 'Obsidian & Gold', th_glacier: 'Gletscher & Kobalt', th_copper: 'Wüste & Kupfer',
     sh_valkyrie: '+20% Near-Miss-Radius', sh_apex: 'Schneller · Lange Phase', sh_monolith: 'Start-Schild', sh_spectre: '-25% Stasis-Verbrauch', sh_ronin: '2× Kristallpunkte', sh_chronos: '2× Zeit-Rückspulung',
@@ -65,7 +65,7 @@ const I18N = {
     tagline: 'Mantén para fluir. Suelta para congelar.', tap_start: 'TOCA PARA INICIAR', rewind_title: 'FRACTURA TEMPORAL', rewind_desc: 'Rebobina los últimos 1.5 segundos.', rewind_cta: '↺ REBOBINAR TIEMPO', skip: 'Omitir',
     paused: 'EN PAUSA', settings: 'AJUSTES', resume: 'CONTINUAR', close: 'CERRAR', lang_lbl: 'Idioma', sens_lbl: 'Sensibilidad', sound_lbl: 'Sonido', music_lbl: 'Música', sfx_lbl: 'Efectos', qual_lbl: 'Gráficos', haptics_lbl: 'Vibración', shake_lbl: 'Sacudida',
     on: 'Sí', off: 'No', q_high: 'Alta', q_perf: 'Rendimiento', restart: 'Reiniciar', main_menu: 'Menú Principal', reset_data: 'Borrar Datos', reset_confirm: 'Toca otra vez',
-    new_record: 'NUEVO RÉCORD (+5 ◆)', best: 'Récord', combo: 'Combo', retry: 'REINTENTAR', share_card: 'Tarjeta', selected: 'ACTIVO', select: 'ELEGIR',
+    new_record: 'NUEVO RÉCORD (+5 ◆)', best: 'Récord', best_caps: 'RÉCORD', score_caps: 'PUNTOS', free_run: 'CARRERA INFINITA', combo: 'Combo', retry: 'REINTENTAR', share_card: 'Tarjeta', selected: 'ACTIVO', select: 'ELEGIR',
     missions_lbl: 'MISIONES', logs_lbl: 'REGISTROS', ach_lbl: 'LOGROS', dist_lbl: 'Distancia',
     th_obsidian: 'Obsidiana y Oro', th_glacier: 'Glaciar y Cobalto', th_copper: 'Desierto y Cobre',
     sh_valkyrie: '+20% Rango Near-Miss', sh_apex: 'Giro Rápido · Fase Larga', sh_monolith: 'Escudo Inicial', sh_spectre: '-25% Consumo Stasis', sh_ronin: '2× Puntos de Cristal', sh_chronos: '2× Rebobinados',
@@ -358,17 +358,17 @@ export class StasisGame {
     g.fillRect(460, 370, 160, 3);
     g.fillStyle = 'rgba(245,244,240,0.52)';
     g.font = '500 32px -apple-system, sans-serif';
-    g.fillText(this.dailyMode ? `GÜNLÜK PİST · ${getTodaySeed()}` : 'SERBEST KOŞU', 540, 450);
+    g.fillText(this._t('free_run'), 540, 450);
     g.fillStyle = '#FFFFFF';
     g.font = '200 220px -apple-system, sans-serif';
-    g.fillText(Math.floor(this.score).toLocaleString('tr-TR'), 540, 920);
+    g.fillText(Math.floor(this.score).toLocaleString(), 540, 920);
     g.fillStyle = theme.cssAccent;
     g.font = '600 34px -apple-system, sans-serif';
-    g.fillText('SKOR', 540, 990);
+    g.fillText(this._t('score_caps'), 540, 990);
     [
-      { v: this.bestScore.toLocaleString('tr-TR'), l: 'EN İYİ' },
+      { v: this.bestScore.toLocaleString(), l: this._t('best_caps') },
       { v: String(this.nearMissCount), l: 'NEAR-MISS' },
-      { v: `×${this.maxCombo}`, l: 'KOMBO' },
+      { v: `×${this.maxCombo}`, l: this._t('combo').toUpperCase() },
     ].forEach((c, i) => {
       const cx = 240 + i * 300;
       g.fillStyle = '#F5F4F0';
@@ -1199,7 +1199,10 @@ export class StasisGame {
       this.runCredits = (this.runCredits || 0) + 5;
       this._saveBestScore(this.bestScore);
       this.ghost.saveIfBest();
-      this.leaderboard.submitScore(finalScore, this.meta.ship);
+      this.leaderboard.submitScore(finalScore, this.meta.ship).then(() => {
+        this.leaderboard.remoteCache = null;
+        this._lbFetched = false;
+      });
       this._refreshStartBest();
     }
     this._saveMeta();
